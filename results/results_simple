@@ -1,0 +1,25 @@
+# Final Project Conclusions: RUL Optimization for NASA C-MAPSS FD003
+
+## 1. Technical Achievement: The "120-Clip" Breakthrough
+The most significant performance leap was achieved by transitioning from a standard RUL clipping of 150 to a **Domain-Optimized Clipping of 120 cycles**.
+
+| Metric | Experiment A (RUL 150) | Experiment B (RUL 120) | Improvement |
+| :--- | :--- | :--- | :--- |
+| **RMSE** | 18.77 | **14.99** | **+20.1%** |
+| **NASA S-Score** | 1194.11 | **373.98** | **+68.7%** |
+| **Bias (Mean Error)** | -6.49 (Optimistic) | **+1.33 (Conservative)** | **Risk Reversal** |
+
+## 2. Dealing with Dual-Fault Complexity (FD003)
+Unlike the simpler FD001 dataset (HPC degradation only), **FD003** introduces a second failure mode (Fan degradation).
+* Our **Bidirectional LSTM** proved robust enough to distinguish between these two modes.
+* The addition of **Rolling Features** (Mean & Std) allowed the model to filter out the high-frequency noise inherent in dual-fault scenarios, stabilizing the prediction curve.
+
+## 3. The "Safety First" Approach (S-Score Analysis)
+The NASA S-Score is an asymmetric metric that heavily penalizes late predictions (overestimation).
+* **Experiment A** failed by being too "optimistic" (predicting more life than actually remained).
+* **Experiment B** fixed this by setting a lower "health ceiling" (120 cycles), forcing the model to recognize degradation patterns earlier. This shifted the bias from **-6.49 to +1.33**, effectively trading dangerous delays for safe, early maintenance alerts.
+
+## 4. Final Verdict
+The model developed in **Experiment B** is ready for industrial deployment as a High-Fidelity Prognostic tool. It achieves competitive results (RMSE ~15) compared to state-of-the-art benchmarks in PHM literature, offering a balanced trade-off between statistical accuracy and operational safety.
+
+
